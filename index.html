@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Tarun Editing Zone</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{
+ min-height:100vh;padding:20px;color:#fff;
+ background:linear-gradient(135deg,#030712,#10264a,#020617)
+}
+.container{width:100%;max-width:450px;margin:auto}
+.box{
+ background:rgba(255,255,255,.08);
+ border:1px solid rgba(255,255,255,.15);
+ border-radius:22px;padding:22px;margin-bottom:18px;
+ box-shadow:0 15px 40px rgba(0,0,0,.35)
+}
+.logo{
+ text-align:center;color:#00eaff;font-size:28px;font-weight:bold;
+ margin-bottom:8px;text-shadow:0 0 15px #00eaff
+}
+.subtitle{text-align:center;color:#aaa;font-size:14px;margin-bottom:25px}
+input,select{
+ width:100%;padding:15px;margin:7px 0;border-radius:12px;
+ border:1px solid rgba(255,255,255,.15);outline:none;
+ background:#101a30;color:#fff;font-size:15px
+}
+.login-options{
+ display:flex;justify-content:space-between;align-items:center;
+ margin:12px 2px 20px;font-size:13px
+}
+.login-options label{color:#bbb;display:flex;align-items:center}
+.login-options input{width:auto;margin:0 5px 0 0}
+a{color:#00eaff;cursor:pointer}
+button{
+ width:100%;padding:15px;border:0;border-radius:13px;
+ color:#fff;font-size:16px;font-weight:bold;cursor:pointer
+}
+.sign-btn{background:linear-gradient(90deg,#00c6ff,#0066ff)}
+.register{text-align:center;color:#999;margin-top:20px;font-size:14px}
+.register span{color:#00eaff;cursor:pointer}
+#dashboard,#paymentPage,#successPage{display:none}
+.header{text-align:center;margin:20px 0 25px}
+.header h1{color:#00eaff;font-size:26px;text-shadow:0 0 15px #00eaff}
+.header p{color:#aaa;margin-top:8px}
+h2{font-size:19px;margin-bottom:15px}
+label{display:block;color:#aaa;font-size:14px;margin-bottom:7px}
+.info{
+ padding:18px;background:rgba(0,0,0,.25);
+ border-radius:15px;border-left:4px solid #00eaff
+}
+.price{color:#00ff9d;font-size:30px;font-weight:bold;margin-top:5px}
+.description{color:#ddd;line-height:1.6}
+.example-title{color:#00eaff;font-weight:bold;margin-bottom:12px}
+.media{background:#000;border-radius:15px;overflow:hidden}
+.media video,.media img{
+ display:block;width:100%;max-height:600px;object-fit:contain
+}
+.no-example{
+ color:#888;text-align:center;padding:30px 10px;
+ border:1px dashed #555;border-radius:15px
+}
+.apply{background:linear-gradient(90deg,#25d366,#128c7e)}
+.back{background:#27334d;margin-top:10px}
+.amount{
+ text-align:center;font-size:19px;border:2px solid #555
+}
+.amount.valid{border-color:#00ff9d}
+.amount.invalid{border-color:#ff304f;color:#ff304f}
+.error{display:none;color:#ff304f;font-size:13px;margin:5px 0 12px}
+.summary{color:#ddd;line-height:1.9}
+.summary strong{color:#00eaff}
+.qr{
+ background:#fff;padding:12px;border-radius:18px;
+ width:min(100%,320px);margin:15px auto
+}
+.qr img{width:100%;display:block;border-radius:10px}
+.notice{text-align:center;color:#aaa;font-size:12px;line-height:1.5;margin:12px 0 18px}
+.payment-methods{margin-top:22px}
+.payment-methods h3{text-align:center;font-size:17px;margin-bottom:14px}
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.method{
+ min-height:90px;padding:12px;background:#101a30;
+ border:2px solid #303b55;border-radius:15px;color:#fff;
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:7px
+}
+.method-icon{font-size:27px}
+.method span{font-size:13px}
+.method.selected{
+ border-color:#00eaff;
+ box-shadow:0 0 15px rgba(0,234,255,.25)
+}
+.selected-method{text-align:center;color:#00eaff;font-size:13px;margin:15px 0}
+.confirm{background:linear-gradient(90deg,#00c853,#009624)}
+.confirm:disabled{opacity:.45;cursor:not-allowed}
+.success{text-align:center}
+.success-icon{font-size:60px;margin-bottom:12px}
+.success h2{color:#00ff9d}
+.contact{background:#25d366}
+.footer{text-align:center;color:#666;font-size:12px;margin:20px 0}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div class="box" id="loginPage">
+
+<div class="logo">Tarun Editing Zone</div>
+<div class="subtitle">Professional Editing Services</div>
+
+<input id="username" type="text" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+
+<div class="login-options">
+<label>
+<input id="remember" type="checkbox"> Remember me
+</label>
+<a onclick="forgotPassword()">Forgot password?</a>
+</div>
+
+<button class="sign-btn" onclick="signIn()">Sign In</button>
+
+<div class="register">
+Don't have an account?
+<span onclick="registerUser()">Register</span>
+</div>
+
+</div>
+
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+
+<div class="header">
+<h1>Welcome to Tarun Editing Zone</h1>
+<p>Professional Video & Photo Editing</p>
+</div>
+
+
+<div class="box">
+
+<h2>🎬 Exproll Editing</h2>
+
+<label>Select Editing Package</label>
+
+<select id="packageSelect" onchange="updatePackage()">
+
+<option value="">Select</option>
+
+<option value="cinematic">
+Cinematic Video Editing — ₹499
+</option>
+
+<option value="photo">
+Photo Editing — ₹199
+</option>
+
+<option value="normal">
+Normal Video Editing — ₹299
+</option>
+
+<option value="photoVideo">
+Photo to Video Editing — ₹399
+</option>
+
+</select>
+
+</div>
+
+
+<div class="box">
+
+<h2>💰 Price</h2>
+
+<div class="info">
+
+<div style="color:#999;font-size:13px">
+Selected Package Price
+</div>
+
+<div class="price" id="price">₹0</div>
+
+</div>
+
+</div>
+
+
+<div class="box">
+
+<h2>📝 Description</h2>
+
+<div class="info">
+
+<div class="description" id="description">
+Select a package to see description.
+</div>
+
+</div>
+
+</div>
+
+
+<div class="box">
+
+<h2>🎨 Example</h2>
+
+<div id="exampleContent">
+
+<div class="no-example">
+Select a package to see the example.
+</div>
+
+</div>
+
+</div>
+
+
+<div class="box">
+
+<h2>🚀 Apply Now</h2>
+
+<p style="color:#aaa;line-height:1.6;font-size:14px;margin-bottom:15px">
+Select your package and continue to advance payment.
+</p>
+
+<button class="apply" onclick="openPayment()">
+💳 Apply Now
+</button>
+
+</div>
+
+<button style="background:#e52d55" onclick="logout()">
+Logout
+</button>
+
+<div class="footer">© 2026 Tarun Editing Zone</div>
+
+</div>
+
+
+<!-- PAYMENT -->
+<div id="paymentPage">
+
+<div class="header">
+<h1>💳 Advance Payment</h1>
+<p>Continue with your selected package</p>
+</div>
+
+
+<div class="box">
+
+<h2>💰 Advance Amount</h2>
+
+<p style="color:#ddd;line-height:1.6">
+Pay an advance of at least
+<strong style="color:#00ff9d">₹50</strong>.
+</p>
+
+<input
+id="advanceAmount"
+class="amount"
+type="number"
+min="50"
+step="1"
+placeholder="Enter advance amount"
+oninput="checkAmount()"
+>
+
+<div id="amountError" class="error">
+❌ Minimum advance payment is ₹50.
+</div>
+
+<div class="info">
+
+<div class="summary">
+
+📦 Package:
+<strong id="payPackage">-</strong>
+
+<br>
+
+💵 Package Price:
+<strong id="payPrice">-</strong>
+
+<br>
+
+💳 Advance:
+<strong id="payAdvance">₹0</strong>
+
+<br>
+
+🧾 Remaining:
+<strong id="payRemaining">-</strong>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="box">
+
+<h2>📱 Scan & Pay</h2>
+
+<div class="qr">
+
+<img src="payment-qr.png" alt="Payment QR Code">
+
+</div>
+
+<div class="notice">
+Choose your payment app below.
+</div>
+
+
+<div class="payment-methods">
+
+<h3>Choose Payment Method</h3>
+
+<div class="method-grid">
+
+<button class="method"
+onclick="selectMethod(this,'PhonePe')">
+
+<div class="method-icon">📱</div>
+<span>PhonePe</span>
+
+</button>
+
+
+<button class="method"
+onclick="selectMethod(this,'Google Pay')">
+
+<div class="method-icon">💳</div>
+<span>Google Pay</span>
+
+</button>
+
+
+<button class="method"
+onclick="selectMethod(this,'FamPay')">
+
+<div class="method-icon">💰</div>
+<span>FamPay</span>
+
+</button>
+
+
+<button class="method"
+onclick="selectMethod(this,'UPI / Other')">
+
+<div class="method-icon">🏦</div>
+<span>UPI / Other</span>
+
+</button>
+
+</div>
+
+
+<div id="selectedMethod" class="selected-method">
+Select a payment method
+</div>
+
+
+<button
+id="continuePayment"
+class="confirm"
+onclick="continuePayment()"
+disabled
+>
+Continue Payment
+</button>
+
+</div>
+
+
+<button class="back" onclick="backToDashboard()">
+← Back
+</button>
+
+</div>
+
+</div>
+
+
+<!-- SUCCESS -->
+<div id="successPage">
+
+<div class="box success">
+
+<div class="success-icon">✅</div>
+
+<h2>Payment Submitted</h2>
+
+<p style="color:#aaa;line-height:1.6;margin:10px 0 20px">
+This is a demo confirmation screen.
+Real payment verification is not connected.
+</p>
+
+
+<div class="info" style="text-align:left;margin-bottom:18px">
+
+<div class="summary">
+
+📦 Package:
+<strong id="successPackage">-</strong>
+
+<br>
+
+💰 Package Price:
+<strong id="successPrice">-</strong>
+
+<br>
+
+💳 Advance:
+<strong id="successAdvance">-</strong>
+
+<br>
+
+🧾 Remaining:
+<strong id="successRemaining">-</strong>
+
+<br>
+
+📱 Payment Method:
+<strong id="successMethod">-</strong>
+
+</div>
+
+</div>
+
+
+<button class="contact" onclick="contactNow()">
+💬 Contact Now
+</button>
+
+
+<button class="back" onclick="backToDashboard()">
+← Back to Dashboard
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================================
+   YOUR UPI ID
+========================================= */
+
+const YOUR_UPI_ID = "8250643920@fam";
+
+
+/* =========================================
+   PACKAGE DATA
+========================================= */
+
+const packages = {
+
+cinematic:{
+name:"Cinematic Video Editing",
+price:499,
+description:"High quality HD video clear video running.",
+example:`
+<div class="example-title">🎬 Cinematic Video Example</div>
+<div class="media">
+<video controls playsinline preload="metadata">
+<source src="example1.mp4" type="video/mp4">
+</video>
+</div>
+`
+},
+
+photo:{
+name:"Photo Editing",
+price:199,
+description:"High quality HD photo clear photo.",
+example:`
+<div class="example-title">📸 Photo Editing Example</div>
+<div class="media">
+<img src="example2.jpg" alt="Photo Editing Example">
+</div>
+`
+},
+
+normal:{
+name:"Normal Video Editing",
+price:299,
+description:"High quality HD video clear video running.",
+example:`
+<div class="example-title">🎥 Normal Video Example</div>
+<div class="media">
+<video controls playsinline preload="metadata">
+<source src="example2.mp4" type="video/mp4">
+</video>
+</div>
+`
+},
+
+photoVideo:{
+name:"Photo to Video Editing",
+price:399,
+description:"High quality HD video clear video running.",
+example:`
+<div class="example-title">🎬 Photo to Video Example</div>
+<div class="media">
+<video controls playsinline preload="metadata">
+<source src="example3.mp4" type="video/mp4">
+</video>
+</div>
+`
+}
+
+};
+
+
+/* =========================================
+   LOGIN
+========================================= */
+
+function signIn(){
+
+const username=document.getElementById("username").value.trim();
+const password=document.getElementById("password").value.trim();
+
+if(!username){
+alert("Please enter your username.");
+return;
+}
+
+if(!password){
+alert("Please enter your password.");
+return;
+}
+
+if(document.getElementById("remember").checked){
+localStorage.setItem("tarunUsername",username);
+}else{
+localStorage.removeItem("tarunUsername");
+}
+
+document.getElementById("loginPage").style.display="none";
+document.getElementById("dashboard").style.display="block";
+
+}
+
+
+function forgotPassword(){
+alert("Please contact the administrator for password recovery.");
+}
+
+
+function registerUser(){
+alert("Registration is handled by the administrator.");
+}
+
+
+/* =========================================
+   PACKAGE SELECT
+========================================= */
+
+function updatePackage(){
+
+const selected=document.getElementById("packageSelect").value;
+
+if(!selected){
+
+document.getElementById("price").innerHTML="₹0";
+
+document.getElementById("description").innerHTML=
+"Select a package to see description.";
+
+document.getElementById("exampleContent").innerHTML=`
+<div class="no-example">
+Select a package to see the example.
+</div>
+`;
+
+return;
+}
+
+const data=packages[selected];
+
+document.getElementById("price").innerHTML="₹"+data.price;
+
+document.getElementById("description").innerHTML=data.description;
+
+document.getElementById("exampleContent").innerHTML=data.example;
+
+}
+
+
+/* =========================================
+   OPEN PAYMENT
+========================================= */
+
+function openPayment(){
+
+const selected=document.getElementById("packageSelect").value;
+
+if(!selected){
+alert("Please select an editing package first.");
+return;
+}
+
+const data=packages[selected];
+
+document.getElementById("dashboard").style.display="none";
+document.getElementById("paymentPage").style.display="block";
+
+document.getElementById("payPackage").innerHTML=data.name;
+document.getElementById("payPrice").innerHTML="₹"+data.price;
+
+document.getElementById("advanceAmount").value="";
+
+document.getElementById("payAdvance").innerHTML="₹0";
+document.getElementById("payRemaining").innerHTML="₹"+data.price;
+
+document.getElementById("amountError").style.display="none";
+
+document.getElementById("advanceAmount")
+.classList.remove("invalid","valid");
+
+selectedPaymentMethod="";
+
+document.querySelectorAll(".method")
+.forEach(btn=>btn.classList.remove("selected"));
+
+document.getElementById("selectedMethod").innerHTML=
+"Select a payment method";
+
+document.getElementById("continuePayment").disabled=true;
+
+}
+
+
+/* =========================================
+   AMOUNT CHECK
+========================================= */
+
+function checkAmount(){
+
+const selected=document.getElementById("packageSelect").value;
+
+if(!selected)return;
+
+const data=packages[selected];
+
+const input=document.getElementById("advanceAmount");
+
+const amount=Number(input.value);
+
+const error=document.getElementById("amountError");
+
+document.getElementById("payAdvance").innerHTML=
+"₹"+(amount||0);
+
+let remaining=data.price-(amount||0);
+
+if(remaining<0)remaining=0;
+
+document.getElementById("payRemaining").innerHTML=
+"₹"+remaining;
+
+if(amount<50 || isNaN(amount)){
+
+input.classList.add("invalid");
+input.classList.remove("valid");
+error.style.display="block";
+
+}else{
+
+input.classList.remove("invalid");
+input.classList.add("valid");
+error.style.display="none";
+
+}
+
+updateContinueButton();
+
+}
+
+
+/* =========================================
+   PAYMENT METHOD
+========================================= */
+
+let selectedPaymentMethod="";
+
+
+function selectMethod(button,method){
+
+document.querySelectorAll(".method")
+.forEach(btn=>btn.classList.remove("selected"));
+
+button.classList.add("selected");
+
+selectedPaymentMethod=method;
+
+document.getElementById("selectedMethod").innerHTML=
+"Selected: "+method;
+
+updateContinueButton();
+
+}
+
+
+function updateContinueButton(){
+
+const amount=Number(
+document.getElementById("advanceAmount").value
+);
+
+document.getElementById("continuePayment").disabled=
+!(
+amount>=50 &&
+!isNaN(amount) &&
+selectedPaymentMethod
+);
+
+}
+
+
+/* =========================================
+   UPI APP OPEN
+========================================= */
+
+function continuePayment(){
+
+const amount=Number(
+document.getElementById("advanceAmount").value
+);
+
+if(amount<50){
+alert("Please enter an advance of at least ₹50.");
+return;
+}
+
+if(!selectedPaymentMethod){
+alert("Please select a payment method.");
+return;
+}
+
+
+/*
+   UPI payment intent.
+   This opens an installed UPI app when
+   supported by the Android/browser.
+*/
+
+const selected=document.getElementById("packageSelect").value;
+const data=packages[selected];
+
+const upiUrl=
+"upi://pay"+
+"?pa="+encodeURIComponent(YOUR_UPI_ID)+
+"&pn="+encodeURIComponent("Tarun Editing Zone")+
+"&am="+encodeURIComponent(amount)+
+"&cu=INR"+
+"&tn="+encodeURIComponent(data.name);
+
+window.location.href=upiUrl;
+
+}
+
+
+/* =========================================
+   DEMO PAYMENT SUBMISSION
+========================================= */
+
+let paymentData=null;
+
+
+function confirmPayment(){
+
+const selected=document.getElementById("packageSelect").value;
+
+const amount=Number(
+document.getElementById("advanceAmount").value
+);
+
+const data=packages[selected];
+
+let remaining=data.price-amount;
+
+if(remaining<0)remaining=0;
+
+paymentData={
+package:data.name,
+price:data.price,
+advance:amount,
+remaining:remaining,
+method:selectedPaymentMethod
+};
+
+document.getElementById("paymentPage").style.display="none";
+document.getElementById("successPage").style.display="block";
+
+document.getElementById("successPackage").innerHTML=
+paymentData.package;
+
+document.getElementById("successPrice").innerHTML=
+"₹"+paymentData.price;
+
+document.getElementById("successAdvance").innerHTML=
+"₹"+paymentData.advance;
+
+document.getElementById("successRemaining").innerHTML=
+"₹"+paymentData.remaining;
+
+document.getElementById("successMethod").innerHTML=
+paymentData.method;
+
+}
+
+
+/* =========================================
+   WHATSAPP
+========================================= */
+
+function contactNow(){
+
+if(!paymentData)return;
+
+const message=
+
+`Hello Tarun Editing Zone 👋
+
+I want to order your editing service.
+
+📦 Package:
+${paymentData.package}
+
+💰 Package Price:
+₹${paymentData.price}
+
+💳 Advance Amount:
+₹${paymentData.advance}
+
+🧾 Remaining Amount:
+₹${paymentData.remaining}
+
+📱 Payment Method:
+${paymentData.method}
+
+Please confirm my order and let me know the next steps.
+
+Thank you 😊`;
+
+const whatsappURL=
+"https://wa.me/917001582778?text="+
+encodeURIComponent(message);
+
+window.open(whatsappURL,"_blank");
+
+}
+
+
+/* =========================================
+   BACK
+========================================= */
+
+function backToDashboard(){
+
+document.getElementById("paymentPage").style.display="none";
+document.getElementById("successPage").style.display="none";
+document.getElementById("dashboard").style.display="block";
+
+}
+
+
+/* =========================================
+   LOGOUT
+========================================= */
+
+function logout(){
+
+document.getElementById("dashboard").style.display="none";
+document.getElementById("paymentPage").style.display="none";
+document.getElementById("successPage").style.display="none";
+document.getElementById("loginPage").style.display="block";
+
+document.getElementById("password").value="";
+
+}
+
+
+/* =========================================
+   REMEMBER USERNAME
+========================================= */
+
+window.onload=function(){
+
+const saved=localStorage.getItem("tarunUsername");
+
+if(saved){
+
+document.getElementById("username").value=saved;
+document.getElementById("remember").checked=true;
+
+}
+
+};
+
+</script>
+
+</body>
+  </html>
